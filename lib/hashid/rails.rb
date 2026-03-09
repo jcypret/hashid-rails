@@ -49,7 +49,11 @@ module Hashid
       end
 
       def hashid_configuration
-        @hashid_configuration || hashid_config
+        if is_a?(ActiveRecord::Relation)
+          klass.hashid_configuration
+        else
+          @hashid_configuration || hashid_config
+        end
       end
 
       def reset_hashid_config
